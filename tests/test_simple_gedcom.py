@@ -49,7 +49,6 @@ def test_get_person_list_extended():
     row = people[0]
     assert 'Suffix' in row
     assert 'Gender' in row
-    assert 'Status' in row
     # ID columns should be at the end
     keys = list(row.keys())
     assert keys[-3:] == ['Person ID', 'Father ID', 'Mother ID']

@@ -49,7 +49,7 @@ def get_person_list(
     """Get people data with one row per person.
 
     Args:
-        extended: include suffix, gender, and status columns
+        extended: include suffix and gender columns
         marriages: include numbered spouse/marriage columns
     """
     result = [fill_person(parser, p) for p in parser.get_individuals().values()]

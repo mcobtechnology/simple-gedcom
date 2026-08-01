@@ -1,9 +1,9 @@
 # Changelog
 
-## [1.0.8] - 2026-06-04
+## [1.0.10] - 2026-08-01
 ### Changed
 - `get_person_list()` and `save_person_list_to_csv()` now accept `extended` and `marriages` parameters, replacing the separate `get_person_extended()` and `get_person_list_with_marriages()` functions
-- `extended=True` adds suffix, gender, and status columns
+- `extended=True` adds suffix and gender columns
 - `marriages=True` adds numbered spouse, marriage date, and family ID columns
 - `Family N ID` added to marriage columns
 - Person ID, Father ID, and Mother ID are always ordered after person/extended fields and before marriage columns
