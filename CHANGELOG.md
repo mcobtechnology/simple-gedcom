@@ -1,6 +1,8 @@
 # Changelog
 
 ## [1.0.10] - 2026-08-01
+### Added
+- `get_pedigree()` now includes an `Ahnentafel` column alongside `Position`, giving the standard Ahnentafel number in addition to the existing position label (`HP`, `P1`/`P2`, `GP1`-`GP4`, etc.)
 ### Changed
 - `get_person_list()` and `save_person_list_to_csv()` now accept `extended` and `marriages` parameters, replacing the separate `get_person_extended()` and `get_person_list_with_marriages()` functions
 - `extended=True` adds suffix and gender columns

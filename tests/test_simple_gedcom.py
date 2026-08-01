@@ -54,6 +54,22 @@ def test_get_person_list_extended():
     assert keys[-3:] == ['Person ID', 'Father ID', 'Mother ID']
 
 
+def test_get_pedigree_ahnentafel():
+    gedcom = load_gedcom('tests/data/tree.ged')
+    pedigree = gedcom.get_pedigree()
+    assert len(pedigree) > 0
+    row = next(r for r in pedigree if r['Position'] == 'HP')
+    assert row['Ahnentafel'] == 1
+    keys = list(row.keys())
+    assert keys[:2] == ['Position', 'Ahnentafel']
+
+    for row in pedigree:
+        if row['Position'] == 'P1':
+            assert row['Ahnentafel'] == 2
+        elif row['Position'] == 'P2':
+            assert row['Ahnentafel'] == 3
+
+
 def test_get_person_list_with_marriages():
     gedcom = load_gedcom('tests/data/tree.ged')
     people = gedcom.get_person_list(marriages=True)

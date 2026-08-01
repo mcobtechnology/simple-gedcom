@@ -31,6 +31,7 @@ def get_pedigree(parser: GedcomParser, person_pointer: str = None, max_generatio
         # Start with the specified person as HP (Home Person)
         hp_data = fill_person(parser, start_person)
         hp_data['Generation'] = 1
+        hp_data['Ahnentafel'] = 1
         pedigree_data["HP"] = hp_data
                 
         # Recursively build the pedigree
@@ -43,7 +44,8 @@ def get_pedigree(parser: GedcomParser, person_pointer: str = None, max_generatio
         row = {'Position': position}
         # Add all other fields from the data
         if isinstance(data, dict):
-            row.update(data)
+            row['Ahnentafel'] = data.get('Ahnentafel')
+            row.update({k: v for k, v in data.items() if k != 'Ahnentafel'})
         else:
             # If data is not a dict, store it in a 'Value' column
             row['Value'] = data
@@ -76,13 +78,15 @@ def build_pedigree_recursive(parser: GedcomParser, person: Person, position_numb
     if father is not None:
         father_data = fill_person(parser, father)
         father_data['Generation'] = generation + 1
+        father_data['Ahnentafel'] = father_position
         pedigree[father_key] = father_data
         build_pedigree_recursive(parser, father, father_position, generation + 1, max_generations, pedigree)
-    
+
     # Process mother
     if mother is not None:
         mother_data = fill_person(parser, mother)
         mother_data['Generation'] = generation + 1
+        mother_data['Ahnentafel'] = mother_position
         pedigree[mother_key] = mother_data
         build_pedigree_recursive(parser, mother, mother_position, generation + 1, max_generations, pedigree)
 
