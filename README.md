@@ -60,7 +60,7 @@ person_list = gedcom.get_person_list(marriages=True)
 person_list = gedcom.get_person_list(extended=True, marriages=True)
 
 # With a Living column (True or False)
-# People who cannot be shown to be deceased are marked as living
+# See "Living People" below for the rules
 person_list = gedcom.get_person_list(mark_living=True)
 
 df_person_list = pd.DataFrame(person_list)
@@ -89,6 +89,27 @@ df_pedigree = pd.DataFrame(pedigree)
 print(df_pedigree.head())
 
 ```
+
+## Living People
+
+`get_person_list(mark_living=True)` adds a `Living` column (`True` or `False`). It only marks people: nothing is removed or hidden. If you remove living people from the list, their names can still appear as a parent or spouse in a deceased person's row.
+
+The years shown are for 2026 and move forward by one each year.
+
+1. A person is **deceased** if they have a death, burial, cremation or probate event, even without a date or place. An event marked "N" (did not happen) does not count.
+2. Otherwise, a person with a birth year is **deceased** if it is 1925 or earlier, and **living** if it is 1926 or later.
+3. A person with no usable birth year is **deceased** if at least one of these is true:
+   - They have any dated event in 1925 or earlier.
+   - A parent has any dated event in 1880 or earlier.
+   - They married in 1935 or earlier.
+   - A spouse has any dated event in 1885 or earlier.
+   - A child has any dated event in 1940 or earlier.
+   - A grandchild has any dated event in 1955 or earlier.
+4. Anyone not decided by these rules is marked as **living**.
+
+**Dates:** if a date is a range, the later year is used. "Before 1900" is treated as 1900. An open-ended date such as "after 1900" is treated as having no year. Record-keeping dates, such as when an entry was last changed, are ignored.
+
+**Source:** rule 3 is based on the rules in [webtrees](https://github.com/fisharebest/webtrees/blob/main/app/Individual.php), with a 100 year cutoff.
 
 ## Requirements
 
