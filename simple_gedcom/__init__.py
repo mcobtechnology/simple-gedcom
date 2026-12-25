@@ -7,7 +7,7 @@ from .gedcom_file import load_gedcom, GedcomFile
 from .marriages import get_marriages
 from .census import get_residence_list, get_census_list
 
-__version__ = "1.0.11"
+__version__ = "1.0.12"
 __all__ = ["GedcomParser", "GedcomFile", "load_gedcom",
            "get_person_list", "get_pedigree", "get_max_generation", "find_persons_by_name",
            "get_marriages",
