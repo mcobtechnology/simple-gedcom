@@ -14,7 +14,7 @@ setup(
     url="https://github.com/mcobtechnology/simple-gedcom",    
     license='GPLv2',
     keywords='python gedcom',
-    packages=find_packages(),
+    packages=find_packages(include=["simple_gedcom*"]),
     python_requires=">=3.6",
     extras_require={
         'test': ['pytest'],
