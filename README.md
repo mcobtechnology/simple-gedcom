@@ -11,6 +11,7 @@ A simplified Python library for extracting genealogy data from GEDCOM files:
 - Parse GEDCOM 5.5 files
 - Extract person data: names, birth/death dates and places, parents
 - Flexible person data options: basic, extended (suffix, gender, status), or with marriages
+- Optionally mark each person as living or deceased, so you can decide what to hide
 - Extract marriage data: spouses, marriage dates, and family IDs
 - Extract source citations linked to individuals
 - Extract pedigree
@@ -57,6 +58,10 @@ person_list = gedcom.get_person_list(marriages=True)
 
 # Combined
 person_list = gedcom.get_person_list(extended=True, marriages=True)
+
+# With a Living column (True or False)
+# People who cannot be shown to be deceased are marked as living
+person_list = gedcom.get_person_list(mark_living=True)
 
 df_person_list = pd.DataFrame(person_list)
 print(df_person_list.head())

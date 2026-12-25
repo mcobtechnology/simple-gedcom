@@ -1,6 +1,7 @@
 from typing import List
 from .parser import GedcomParser
 from .elements import Person
+from .living import get_living_ids
 from .utils import save_data_to_csv
 
 def fill_person(parser: GedcomParser, person: Person) -> dict:
@@ -45,14 +46,21 @@ def get_person_list(
     parser: GedcomParser,
     extended: bool = False,
     marriages: bool = False,
+    mark_living: bool = False,
 ) -> List[dict]:
     """Get people data with one row per person.
 
     Args:
         extended: include suffix and gender columns
         marriages: include numbered spouse/marriage columns
+        mark_living: include a boolean 'Living' column; True unless the person
+            is known or presumed to be deceased
     """
     result = [fill_person(parser, p) for p in parser.get_individuals().values()]
+    if mark_living:
+        living_ids = get_living_ids(parser)
+        for row in result:
+            row['Living'] = row['Person ID'] in living_ids
     if extended:
         result = join_person_marriages(result, _get_person_other_fields(parser))
     trailing = ('Person ID', 'Father ID', 'Mother ID')

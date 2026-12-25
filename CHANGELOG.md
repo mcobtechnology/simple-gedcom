@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.11] - 2026-12-25
+### Added
+- `get_person_list()` now accepts `mark_living=True`, which adds a boolean `Living` column. People who cannot be shown to be deceased are marked as living. Output is unchanged without it.
+
 ## [1.0.10] - 2026-08-01
 ### Added
 - `get_pedigree()` now includes an `Ahnentafel` column alongside `Position`, giving the standard Ahnentafel number in addition to the existing position label (`HP`, `P1`/`P2`, `GP1`-`GP4`, etc.)

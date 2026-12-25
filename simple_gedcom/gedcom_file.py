@@ -15,8 +15,8 @@ class GedcomFile:
         self._parser = GedcomParser()
         self._parser.parse_file(file_path)
     
-    def get_person_list(self, extended: bool = False, marriages: bool = False) -> List[dict]:
-        return get_person_list(self._parser, extended=extended, marriages=marriages)
+    def get_person_list(self, extended: bool = False, marriages: bool = False, mark_living: bool = False) -> List[dict]:
+        return get_person_list(self._parser, extended=extended, marriages=marriages, mark_living=mark_living)
 
     def get_marriages(self) -> List[dict]:
         return get_marriages(self._parser)
