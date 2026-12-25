@@ -44,6 +44,11 @@ gedcom.show_generation_counts(pedigree)
 
 gedcom.show_pedigree_duplicates(pedigree) 
 
+# Furthest back generation in the file (the home person is generation 1)
+# Not limited to the generations returned by get_pedigree()
+gedcom.get_max_generation()
+gedcom.get_max_generation("@I162694122750@")
+
 # Use pandas to display lists
 import pandas as pd
 
@@ -87,6 +92,9 @@ print(df_found.head())
 pedigree = gedcom.get_pedigree("@I162694122750@")
 df_pedigree = pd.DataFrame(pedigree)
 print(df_pedigree.head())
+
+# Go back further than the default 10 generations of ancestors
+pedigree = gedcom.get_pedigree(max_generations=20)
 
 ```
 

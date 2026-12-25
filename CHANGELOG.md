@@ -3,6 +3,8 @@
 ## [1.0.11] - 2026-12-25
 ### Added
 - `get_person_list()` now accepts `mark_living=True`, which adds a boolean `Living` column. People who cannot be shown to be deceased are marked as living. Output is unchanged without it.
+- `get_max_generation()` returns the furthest back generation for the home person, or for a specific person by ID, counting that person as generation 1
+- `GedcomFile.get_pedigree()` now accepts `max_generations` (default 10), the number of generations of ancestors to include
 
 ## [1.0.10] - 2026-08-01
 ### Added

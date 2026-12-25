@@ -4,27 +4,21 @@ from .elements import Person
 from .people import fill_person
 from .utils import save_data_to_csv
 
+def _find_start_person(parser: GedcomParser, person_pointer: str = None) -> Person:
+    """Find a specific person, or the first person in the file (Home Person)"""
+    for element in parser.get_root_child_elements():
+        if isinstance(element, Person):
+            if not person_pointer or element.get_pointer() == person_pointer:
+                return element
+
+    if person_pointer:
+        raise ValueError(f"Person with pointer '{person_pointer}' not found")
+    return None
+
 def get_pedigree(parser: GedcomParser, person_pointer: str = None, max_generations: int = 10) -> list:
     """Get pedigree starting from a specific person or the first person found"""    
-    root_child_elements = parser.get_root_child_elements()
     pedigree_data = {}
-    start_person = None
-    
-    if person_pointer:
-        # Find the specific person by pointer
-        for element in root_child_elements:
-            if isinstance(element, Person) and element.get_pointer() == person_pointer:
-                start_person = element
-                break
-        
-        if start_person is None:
-            raise ValueError(f"Person with pointer '{person_pointer}' not found")
-    else:    
-        # Use the first person found (Home Person)
-        for element in root_child_elements:
-            if isinstance(element, Person):
-                start_person = element
-                break
+    start_person = _find_start_person(parser, person_pointer)
 
     # If we found a person (either specified or first one), build the pedigree
     if start_person is not None:
@@ -89,6 +83,24 @@ def build_pedigree_recursive(parser: GedcomParser, person: Person, position_numb
         mother_data['Ahnentafel'] = mother_position
         pedigree[mother_key] = mother_data
         build_pedigree_recursive(parser, mother, mother_position, generation + 1, max_generations, pedigree)
+
+def get_max_generation(parser: GedcomParser, person_pointer: str = None) -> int:
+    """Get the furthest back generation for a person, counting that person as generation 1.
+
+    Uses the first person found if no pointer is given. Returns 0 if the file has no people.
+    """
+    depths = {}
+
+    def depth(person):
+        pointer = person.get_pointer()
+        if pointer not in depths:
+            depths[pointer] = 0  # Stops endless recursion if someone is their own ancestor
+            parents = [p for p in parser.get_father_mother(person) if p is not None]
+            depths[pointer] = 1 + max((depth(p) for p in parents), default=0)
+        return depths[pointer]
+
+    start_person = _find_start_person(parser, person_pointer)
+    return depth(start_person) if start_person is not None else 0
 
 def get_position_key(position_number: int, generation: int) -> str:
     """Generate position key based on generation and position number"""
